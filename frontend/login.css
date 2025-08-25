@@ -1,0 +1,213 @@
+/* Reset */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f3f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Container */
+.auth-container {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  height: 650px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Project Heading */
+.project-heading {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  font-weight: 800;
+  background: linear-gradient(90deg,#7a5cf3,#ff7eb3,#06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+/* Left Panel */
+.left-panel {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  clip-path: ellipse(100% 100% at 0% 50%);
+}
+
+.form-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: #888;
+}
+
+.tab.active {
+  font-weight: bold;
+  color: #7a5cf3;
+  border-bottom: 3px solid #7a5cf3;
+}
+
+/* Forms */
+.form {
+  display: none;
+  flex-direction: column;
+}
+
+.form.active {
+  display: flex;
+}
+
+.form input {
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  padding-left: 15px;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #7a5cf3;
+  box-shadow: 0 0 6px rgba(122,92,243,0.3);
+}
+
+.form .forgot {
+  text-align: right;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #7a5cf3;
+  text-decoration: none;
+}
+
+.form button {
+  margin-top: 12px;
+  padding: 14px;
+  background: #7a5cf3;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form button:hover {
+  background: #6a4de6;
+}
+
+/* Right Panel */
+.right-panel {
+  flex: 1;
+  background: linear-gradient(-45deg, #7a5cf3, #6a4de6, #ff7eb3, #06b6d4);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  clip-path: ellipse(100% 100% at 100% 50%);
+  color: white;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Charts Section */
+.charts {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Pie Chart */
+.pie-chart {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(#ff7eb3 0% 40%, #ffd700 40% 70%, #06d6a0 70% 100%);
+  animation: rotatePie 6s linear infinite;
+}
+@keyframes rotatePie {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Bar Chart */
+.bar-chart {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 100px;
+}
+.bar {
+  width: 20px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.8);
+  animation: grow 1.5s infinite ease-in-out alternate;
+}
+.bar1 { height: 30%; animation-delay: 0s; }
+.bar2 { height: 60%; animation-delay: 0.3s; }
+.bar3 { height: 80%; animation-delay: 0.6s; }
+.bar4 { height: 50%; animation-delay: 0.9s; }
+@keyframes grow {
+  from { transform: scaleY(0.5); }
+  to { transform: scaleY(1.2); }
+}
+
+/* Line Graph Dots */
+.line-graph {
+  display: flex;
+  gap: 25px;
+}
+.line-graph span {
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite alternate;
+}
+.line-graph span:nth-child(2){ animation-delay: 0.3s; }
+.line-graph span:nth-child(3){ animation-delay: 0.6s; }
+.line-graph span:nth-child(4){ animation-delay: 0.9s; }
+
+@keyframes pulse {
+  from { transform: scale(0.8); opacity: 0.6; }
+  to { transform: scale(1.3); opacity: 1; }
+}

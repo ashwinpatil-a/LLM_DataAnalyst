@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LLM-Based Data Analyst Assistant</title>
+  <link rel="stylesheet" href="llm.css"/>
+</head>
+<body>
+
+  <!-- Home Page -->
+  <div class="app-container" id="homePage">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">📊</div>
+          <h1>Data Analyst Assistant</h1>
+        </div>
+        <p class="subtitle">Upload your data and get AI-powered insights with interactive visualizations</p>
+      </div>
+    </header>
+      <!-- Logout Button -->
+<button id="logoutBtn" class="logout-btn">
+  <i class="fa-solid fa-right-from-bracket"></i> Logout
+</button>
+ 
+
+
+    <main class="main-container">
+      <!-- File Upload -->
+      <div class="file-upload-container">
+        <input type="file" id="fileInput" accept=".csv,.json,.xlsx,.xls" style="display:none;">
+        <div class="file-upload-area" id="fileUploadArea">
+          <div class="upload-content">
+            <div class="upload-icon" id="uploadIcon">📁</div>
+            <div class="upload-text">
+              <p class="upload-title" id="uploadTitle">Upload your data file</p>
+              <p class="upload-subtitle">Drag and drop or click to select CSV, JSON, or Excel files</p>
+            </div>
+          </div>
+          <div class="upload-progress" id="uploadProgress" style="display:none;">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State / Chat Area -->
+      <div class="chat-container">
+        <div class="chat-history" id="chatHistory">
+          <div class="empty-state">
+            <div class="empty-icon">🤖</div>
+            <h3>Ready to analyze your data!</h3>
+            <p>Upload a file and start asking questions about your data.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message Input -->
+      <br><br>
+      <div class="message-input-container">
+        <form class="message-form" id="messageForm">
+          <textarea id="messageInput" placeholder="Ask questions about your data..." rows="1"></textarea>
+          <button type="submit" id="sendButton" disabled>Send</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="features">
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3>Data Processing</h3>
+        <p>Support for CSV, JSON, and Excel files</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Smart Visualizations</h3>
+        <p>Automatic chart generation with Plotly.js</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Natural Language</h3>
+        <p>Ask questions in plain English</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Analytics Page (hidden initially) -->
+  <div class="app-container" id="analyticsPage" style="display:none;">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">📊</div>
+          <h1>Data Analytics</h1>
+        </div>
+      </div>
+    </header>
+
+    <main class="split-layout">
+      <!-- ✅ History Sidebar (only on Analytics page) -->
+      <div class="sidebar-toggle" onclick="toggleSidebar()">☰</div>
+      <div id="sidebar" class="sidebar">
+        <h3>History</h3>
+        <ul id="history-list">
+          <li>give me all data</li>
+          <li>show sales report</li>
+          <li>analyze revenue</li>
+        </ul>
+      </div>
+
+      <!-- Query Panel -->
+      <div class="query-panel">
+        <div class="chat-history" id="analyticsChatHistory"></div>
+        <form class="message-form" id="analyticsForm">
+          <textarea id="analyticsPrompt" placeholder="Type query to analyze data..."></textarea>
+          <button type="submit" id="runAnalytics">Run</button>
+        </form>
+      </div>
+
+      <!-- Analytics Output -->
+      <div class="analytics-panel" id="analyticsOutput">
+        <p>Analytics results will appear here.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Minimal JS for sidebar toggle -->
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('active');
+    }
+  </script>
+
+  <script src="llm.js"></script>
+  <script>
+  // Logout Redirect
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    window.location.href = "login.html";  // yahan apna login page ka naam dal
+  });
+</script>
+
+  
+</body>
+</html>

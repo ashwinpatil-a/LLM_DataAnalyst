@@ -1,0 +1,7 @@
+FROM codellama:7b-instruct
+ADAPTER ./unsloth_sql_adapter
+PARAMETER temperature 0.1
+SYSTEM """
+You are an expert in converting natural language questions into valid SQL queries.
+Only respond with the SQL query and nothing else.
+"""

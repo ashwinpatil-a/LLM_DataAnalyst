@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics | Auth</title>
+  <link rel="stylesheet" href="login.css">
+  <!-- Font Awesome Free Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <div class="auth-container">
+
+    <!-- Project Title (Top) -->
+    <h1 class="project-heading">
+  <i class="fa-solid fa-chart-pie"></i> Data Analytics
+</h1>
+
+
+    <!-- Left Panel (Forms) -->
+    <div class="left-panel">
+      <div class="form-box">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" id="login-tab">Login</button>
+          <button class="tab" id="signup-tab">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="form active" onsubmit="return checkLogin(event)">
+          <input type="email" id="username" placeholder="Email or phone number" required>
+          <input type="password" id="password" placeholder="Password" required>
+          <a href="#" class="forgot">Forgot your password?</a>
+          <button type="submit">Login</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="form">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Password" required>
+          <input type="password" placeholder="Confirm Password" required>
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Panel (Analytics Theme) -->
+    <div class="right-panel">
+      <!-- Animated Charts -->
+      <div class="charts">
+        <div class="pie-chart"></div>
+        <div class="bar-chart">
+          <div class="bar bar1"></div>
+          <div class="bar bar2"></div>
+          <div class="bar bar3"></div>
+          <div class="bar bar4"></div>
+        </div>
+        <div class="line-graph">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const loginTab = document.getElementById("login-tab");
+    const signupTab = document.getElementById("signup-tab");
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      signupTab.classList.remove("active");
+      loginForm.classList.add("active");
+      signupForm.classList.remove("active");
+    });
+
+    signupTab.addEventListener("click", () => {
+      signupTab.classList.add("active");
+      loginTab.classList.remove("active");
+      signupForm.classList.add("active");
+      loginForm.classList.remove("active");
+    });
+
+    function checkLogin(event) {
+      event.preventDefault();
+      let user = document.getElementById("username").value.trim().toLowerCase();
+      let pass = document.getElementById("password").value.trim();
+
+      if(user === "admin@gmail.com" && pass === "1234"){
+        alert("✅ Login Successful!");
+        window.location.href = "llm.html";
+      } else {
+        alert("❌ Wrong username or password");
+      }
+    }
+  </script>
+</body>
+</html>
